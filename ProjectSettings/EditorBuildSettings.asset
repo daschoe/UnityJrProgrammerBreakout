@@ -11,5 +11,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/main.unity
     guid: 78a510c781f19db4da14f78ebb30946a
+  - enabled: 1
+    path: Assets/Scenes/scores.unity
+    guid: e3506829f33890570810c71d406d7d96
+  - enabled: 1
+    path: Assets/Scenes/settings.unity
+    guid: b25e9a05701fc521c9579b4728e1a6a7
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

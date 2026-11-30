@@ -1,5 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -48,6 +47,7 @@ public class MainManager : MonoBehaviour
         {
             Data.Instance.LoadData();
             SetHighScoreText(Data.Instance.playerName, Data.Instance.highestScore);
+            LineCount = Data.Instance.numLines;
         }
         
         const float step = 0.6f;
@@ -100,11 +100,8 @@ public class MainManager : MonoBehaviour
     {
         m_GameOver = true;
         GameOverText.SetActive(true);
-        if (m_Points > Data.Instance.highestScore)
-        {
-            Data.Instance.UpdateScore(Data.Instance.currentPlayer, m_Points);
-            Data.Instance.SaveData();
-        }
+        Data.Instance.AddNewScore(Data.Instance.currentPlayer, m_Points);
+        Data.Instance.SaveData();
     }
 
     private void SetHighScoreText(string playerName, int points)

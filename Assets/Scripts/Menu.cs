@@ -1,18 +1,23 @@
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
+using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class Menu : MonoBehaviour
 {
+    [SerializeField] public GameObject userInput;
 
-    public GameObject userInput;
 
     private void Awake()
     {
-        Data.Instance.LoadData();
+        if (Data.Instance != null)
+        {
+            Data.Instance.LoadData();
+        }
     }
 
     public void StartGame()
@@ -30,4 +35,13 @@ public class Menu : MonoBehaviour
         #endif
     }
 
+    public void ShowScores()
+    {
+        SceneManager.LoadScene(2); // Scene: scores
+    }
+    
+    public void OpenSettings()
+    {
+        SceneManager.LoadScene(3); // Scene: settings
+    }
 }
